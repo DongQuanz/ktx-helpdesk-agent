@@ -8,39 +8,44 @@ from pathlib import Path
 import pytest
 
 from evals.recall import evaluate, main
-from helpdesk import rag, store
+from helpdesk import kb, rag, store
 from helpdesk.contracts import Chunk
-from helpdesk.rag.retrieval import BM25Index, DEFAULT_NGRAM_SIZE, load_chunks
+from helpdesk.rag.retrieval import BM25Index, DEFAULT_NGRAM_SIZE
 
 
-def test_sections_have_stable_ids(tmp_path: Path) -> None:
-    """Ignore the preamble, preserve nested headings and number each file separately."""
-    (tmp_path / "beta.md").write_text("## Rules\nDetails.", encoding="utf-8")
-    (tmp_path / "alpha.md").write_text(
-        "\ufeff# Policy\r\nIntroduction\r\n## First\r\nBody.\r\n### Note\r\nDetails.\r\n"
-        "## Second\r\nLast section.",
+def test_search_results_resolve_to_shared_citations(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Ensure search and citation lookup agree on section IDs and content."""
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    folder = tmp_path / "kb"
+    folder.mkdir()
+    (folder / "policy.md").write_text(
+        "# Policy\n## First\nBody.\n## Second\nDetails.\n### Note\nDeposit rules.",
         encoding="utf-8",
     )
-    assert load_chunks(tmp_path) == [
-        Chunk(id="alpha#1", title="First", text="Body.\n### Note\nDetails."),
-        Chunk(id="alpha#2", title="Second", text="Last section."),
-        Chunk(id="beta#1", title="Rules", text="Details."),
-    ]
+    results = rag.search("deposit", k=1)
+    assert results == [kb.get("policy#2", folder)]
 
 
 @pytest.mark.parametrize(
     "section", ["##  \nBody", "## Missing body\n  ", "## Empty\n## Next\nBody"]
 )
-def test_incomplete_sections_report_their_id(tmp_path: Path, section: str) -> None:
-    """Reject incomplete sections instead of silently shifting later citations."""
-    (tmp_path / "policy.md").write_text(section, encoding="utf-8")
+def test_incomplete_sections_report_their_id(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, section: str
+) -> None:
+    """Reject incomplete sources before indexing them for search."""
+    monkeypatch.setattr(store, "ROOT", tmp_path)
+    folder = tmp_path / "kb"
+    folder.mkdir()
+    (folder / "policy.md").write_text(section, encoding="utf-8")
     with pytest.raises(ValueError, match="policy#1"):
-        load_chunks(tmp_path)
+        rag.search("body")
 
 
 def test_knowledge_base_and_golden_set() -> None:
     """Check document sizes, citation targets and public search recall."""
-    chunks = load_chunks(store.ROOT / "kb")
+    chunks = kb.load()
     counts = Counter(chunk.id.split("#")[0] for chunk in chunks)
     assert len(counts) == 7
     assert all(3 <= count <= 6 for count in counts.values())

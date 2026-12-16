@@ -9,30 +9,14 @@ from functools import lru_cache
 from heapq import nsmallest
 from pathlib import Path
 
-from helpdesk import store
+from helpdesk import kb, store
 from helpdesk.contracts import Chunk
 
 DEFAULT_NGRAM_SIZE = 6
-SECTION_START = re.compile(r"^##[ \t]+", re.MULTILINE)
 WORD = re.compile(r"[^\W_]+")
 K1 = 1.5  # Term frequency saturation.
 B = 0.75  # Document length normalization.
 Revision = tuple[tuple[str, int, int], ...]
-
-
-def load_chunks(directory: Path) -> list[Chunk]:
-    """Number H2 sections from one in each file, preserving nested headings."""
-    chunks = []
-    for path in sorted(directory.glob("*.md")):
-        sections = SECTION_START.split(path.read_text(encoding="utf-8-sig"))
-        for number, section in enumerate(sections[1:], start=1):
-            chunk_id = f"{path.stem}#{number}"
-            title, _, body = section.partition("\n")
-            title, body = title.strip(), body.strip()
-            if not title or not body:
-                raise ValueError(f"Missing title or body in {chunk_id}")
-            chunks.append(Chunk(id=chunk_id, title=title, text=body))
-    return chunks
 
 
 def _terms(text: str, ngram_size: int) -> Iterator[str]:
@@ -109,7 +93,11 @@ def _revision(directory: Path) -> Revision:
 @lru_cache(maxsize=8)
 def _index(directory: Path, ngram_size: int, revision: Revision) -> BM25Index:
     """Reuse an index until a Markdown file is added, edited, or removed."""
-    return BM25Index(load_chunks(directory), ngram_size)
+    chunks = kb.load(directory)
+    for chunk in chunks:
+        if not chunk.title or not chunk.text:
+            raise ValueError(f"Missing title or body in {chunk.id}")
+    return BM25Index(chunks, ngram_size)
 
 
 def retrieve(query: str, k: int, *, ngram_size: int) -> list[Chunk]:
