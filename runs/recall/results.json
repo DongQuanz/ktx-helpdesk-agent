@@ -1,0 +1,111 @@
+{
+  "bm25": {
+    "hits": 18,
+    "total": 24,
+    "recall_at_3": 0.75,
+    "misses": [
+      {
+        "question": "em muon doi phong de o cung ban thi lam sao",
+        "chunk_ids": [
+          "dang-ky-phong#3"
+        ],
+        "retrieved": [
+          "do-dung#4",
+          "thanh-toan#3",
+          "rut-phong#2"
+        ]
+      },
+      {
+        "question": "O hon mot thang roi moi rut phong thi con duoc hoan phi khong?",
+        "chunk_ids": [
+          "rut-phong#3"
+        ],
+        "retrieved": []
+      },
+      {
+        "question": "moi dung tu do may ngay ma huy thi lay lai duoc bao nhieu tien",
+        "chunk_ids": [
+          "dich-vu-theo-ky#2"
+        ],
+        "retrieved": [
+          "rut-phong#4",
+          "dang-ky-phong#3",
+          "rut-phong#2"
+        ]
+      },
+      {
+        "question": "em lo dong trung phi phong hai lan thi khoan du xu ly sao",
+        "chunk_ids": [
+          "thanh-toan#2"
+        ],
+        "retrieved": [
+          "faq#1"
+        ]
+      },
+      {
+        "question": "toi may gio phai giu yen tinh khong mo nhac lon nua",
+        "chunk_ids": [
+          "noi-quy#2"
+        ],
+        "retrieved": []
+      },
+      {
+        "question": "van phong co lam viec sang thu bay khong",
+        "chunk_ids": [
+          "faq#1"
+        ],
+        "retrieved": [
+          "dang-ky-phong#3"
+        ]
+      }
+    ]
+  },
+  "bm25+3-grams": {
+    "hits": 23,
+    "total": 24,
+    "recall_at_3": 0.9583333333333334,
+    "misses": [
+      {
+        "question": "moi dung tu do may ngay ma huy thi lay lai duoc bao nhieu tien",
+        "chunk_ids": [
+          "dich-vu-theo-ky#2"
+        ],
+        "retrieved": [
+          "do-dung#2",
+          "rut-phong#2",
+          "thanh-toan#2"
+        ]
+      }
+    ]
+  },
+  "bm25+4-grams": {
+    "hits": 23,
+    "total": 24,
+    "recall_at_3": 0.9583333333333334,
+    "misses": [
+      {
+        "question": "moi dung tu do may ngay ma huy thi lay lai duoc bao nhieu tien",
+        "chunk_ids": [
+          "dich-vu-theo-ky#2"
+        ],
+        "retrieved": [
+          "rut-phong#2",
+          "do-dung#2",
+          "thanh-toan#2"
+        ]
+      }
+    ]
+  },
+  "bm25+5-grams": {
+    "hits": 24,
+    "total": 24,
+    "recall_at_3": 1.0,
+    "misses": []
+  },
+  "bm25+6-grams": {
+    "hits": 24,
+    "total": 24,
+    "recall_at_3": 1.0,
+    "misses": []
+  }
+}
