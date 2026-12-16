@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 548" font-family="Helvetica,Arial,'Liberation Sans','Noto Sans',sans-serif" role="img" aria-label="Kiến trúc hệ thống: tiếp nhận, xử lý theo bốn loại yêu cầu, kiểm soát và kết quả">
+<rect x=".5" y=".5" width="999" height="547" rx="6" fill="#FFFFFF" stroke="#D0D7DE"/>
+<defs><marker id="e" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 .6L8 4L0 7.4Z" fill="#52606D"/></marker><marker id="s" viewBox="0 0 8 8" refX=".5" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M8 .6L0 4L8 7.4Z" fill="#52606D"/></marker></defs>
+<text x="24" y="38" font-size="15" fill="#1F2933" font-weight="700" text-anchor="start" >(a) Tiếp nhận</text>
+<path d="M24 50H188" stroke="#C5CDD5" stroke-width="1"/>
+<text x="244" y="38" font-size="15" fill="#1F2933" font-weight="700" text-anchor="start" >(b) Xử lý theo yêu cầu</text>
+<path d="M244 50H574" stroke="#C5CDD5" stroke-width="1"/>
+<text x="616" y="38" font-size="15" fill="#1F2933" font-weight="700" text-anchor="start" >(c) Kiểm soát</text>
+<path d="M616 50H756" stroke="#C5CDD5" stroke-width="1"/>
+<text x="820" y="38" font-size="15" fill="#1F2933" font-weight="700" text-anchor="start" >(d) Kết quả</text>
+<path d="M820 50H976" stroke="#C5CDD5" stroke-width="1"/>
+<rect x="24" y="92" width="164" height="54" rx="4" fill="#FFFFFF" stroke="#3E4C59" stroke-width="1.2"/>
+<text x="106.0" y="116.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Tin nhắn</text>
+<text x="106.0" y="134.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >của sinh viên</text>
+<rect x="24" y="188" width="164" height="54" rx="4" fill="#F3F4F6" stroke="#8A95A1" stroke-width="1.2"/>
+<text x="106.0" y="212.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Lọc injection</text>
+<text x="106.0" y="230.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >guard.py</text>
+<rect x="24" y="284" width="164" height="54" rx="4" fill="#E9F0F9" stroke="#4A74AD" stroke-width="1.2"/>
+<text x="106.0" y="308.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Phân loại yêu cầu</text>
+<text x="106.0" y="326.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >intent.py</text>
+<rect x="24" y="380" width="164" height="54" rx="4" fill="#F3F4F6" stroke="#8A95A1" stroke-width="1.2"/>
+<text x="106.0" y="404.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Nạp điều đã nhớ</text>
+<text x="106.0" y="422.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >memory.py</text>
+<path d="M106 146V187" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<path d="M106 242V283" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<path d="M106 338V379" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<path d="M188 407.0H216V119.0" fill="none" stroke="#52606D" stroke-width="1.3"/>
+<path d="M216 119.0H243" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<path d="M216 215.0H243" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<path d="M216 311.0H243" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<path d="M216 407.0H243" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<text x="244" y="83" font-size="13" fill="#5B6773" font-weight="400" text-anchor="start" >Tra cứu, khiếu nại</text>
+<text x="244" y="179" font-size="13" fill="#5B6773" font-weight="400" text-anchor="start" >Hỏi quy định</text>
+<text x="244" y="275" font-size="13" fill="#5B6773" font-weight="400" text-anchor="start" >Hoàn phí, đổi đồ dùng</text>
+<text x="244" y="371" font-size="13" fill="#5B6773" font-weight="400" text-anchor="start" >Khẩn cấp</text>
+<rect x="244" y="92" width="152" height="54" rx="4" fill="#E9F0F9" stroke="#4A74AD" stroke-width="1.2"/>
+<text x="320.0" y="116.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Chọn tool</text>
+<text x="320.0" y="134.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >loop.py</text>
+<rect x="422" y="92" width="152" height="54" rx="4" fill="#F3F4F6" stroke="#8A95A1" stroke-width="1.2"/>
+<text x="498.0" y="116.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Kiểm quyền, chạy</text>
+<text x="498.0" y="134.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >tools/</text>
+<path d="M397 119.0H421" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)" marker-start="url(#s)"/>
+<path d="M574 119.0H615" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<rect x="244" y="188" width="152" height="54" rx="4" fill="#F3F4F6" stroke="#8A95A1" stroke-width="1.2"/>
+<text x="320.0" y="212.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Tìm quy định, đơn</text>
+<text x="320.0" y="230.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >rag/, rules.py</text>
+<rect x="422" y="188" width="152" height="54" rx="4" fill="#E9F0F9" stroke="#4A74AD" stroke-width="1.2"/>
+<text x="498.0" y="212.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Soạn câu trả lời</text>
+<text x="498.0" y="230.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >kèm trích dẫn</text>
+<path d="M396 215.0H421" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<path d="M574 215.0H615" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<rect x="244" y="284" width="152" height="54" rx="4" fill="#E9F0F9" stroke="#4A74AD" stroke-width="1.2"/>
+<text x="320.0" y="308.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Đọc hiểu yêu cầu</text>
+<text x="320.0" y="326.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >skills/hoan-phi/</text>
+<rect x="422" y="284" width="152" height="54" rx="4" fill="#F3F4F6" stroke="#8A95A1" stroke-width="1.2"/>
+<text x="498.0" y="308.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Tính mức hoàn</text>
+<text x="498.0" y="326.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >rules.py</text>
+<path d="M396 311.0H421" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<path d="M574 311.0H615" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<rect x="244" y="380" width="330" height="54" rx="4" fill="#F3F4F6" stroke="#8A95A1" stroke-width="1.2"/>
+<text x="409.0" y="404.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Dùng câu trả lời soạn sẵn</text>
+<text x="409.0" y="422.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >app.py</text>
+<rect x="616" y="92" width="140" height="150" rx="4" fill="#E9F0F9" stroke="#4A74AD" stroke-width="1.2"/>
+<text x="686.0" y="155.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Kiểm tra</text>
+<text x="686.0" y="173.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >câu trả lời</text>
+<text x="686.0" y="191.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >reviewer.py</text>
+<rect x="616" y="284" width="140" height="54" rx="4" fill="#FCEDE4" stroke="#C2562C" stroke-width="1.6"/>
+<text x="686.0" y="308.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Nhân viên duyệt</text>
+<text x="686.0" y="326.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >cli approve, reject</text>
+<path d="M756 119.0H819" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<text x="786" y="112.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >đạt</text>
+<path d="M756 215.0H819" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<text x="786" y="208.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >không đạt</text>
+<path d="M756 311.0H819" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<text x="786" y="304.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >đồng ý</text>
+<path d="M574 407.0H819" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
+<rect x="820" y="92" width="156" height="54" rx="4" fill="#FFFFFF" stroke="#3E4C59" stroke-width="1.2"/>
+<text x="898.0" y="124.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Gửi sinh viên</text>
+<rect x="820" y="188" width="156" height="54" rx="4" fill="#FFFFFF" stroke="#3E4C59" stroke-width="1.2"/>
+<text x="898.0" y="212.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Tạo ticket</text>
+<text x="898.0" y="230.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >nhân viên liên hệ lại</text>
+<rect x="820" y="284" width="156" height="54" rx="4" fill="#FFFFFF" stroke="#3E4C59" stroke-width="1.2"/>
+<text x="898.0" y="308.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Ghi nhận hoàn phí</text>
+<text x="898.0" y="326.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >đúng một lần</text>
+<rect x="820" y="380" width="156" height="54" rx="4" fill="#FFFFFF" stroke="#3E4C59" stroke-width="1.2"/>
+<text x="898.0" y="404.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Chuyển người thật</text>
+<text x="898.0" y="422.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >115, 114, bảo vệ trực</text>
+<rect x="24" y="458" width="952" height="34" rx="4" fill="#FFFFFF" stroke="#8A95A1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="500" y="480" font-size="13" fill="#1F2933" font-weight="400" text-anchor="middle" >Nhật ký JSONL: ghi lại mọi bước và mọi lời gọi tool, che số điện thoại và API key</text>
+<rect x="24" y="511" width="18" height="14" rx="2.5" fill="#E9F0F9" stroke="#4A74AD" stroke-width="1.2"/>
+<text x="50" y="523" font-size="13" fill="#5B6773" font-weight="400" text-anchor="start" >Model quyết định</text>
+<rect x="182" y="511" width="18" height="14" rx="2.5" fill="#F3F4F6" stroke="#8A95A1" stroke-width="1.2"/>
+<text x="208" y="523" font-size="13" fill="#5B6773" font-weight="400" text-anchor="start" >Code quyết định</text>
+<rect x="332" y="511" width="18" height="14" rx="2.5" fill="#FCEDE4" stroke="#C2562C" stroke-width="1.2"/>
+<text x="358" y="523" font-size="13" fill="#5B6773" font-weight="400" text-anchor="start" >Nhân viên quyết định</text>
+<rect x="522" y="511" width="18" height="14" rx="2.5" fill="#FFFFFF" stroke="#3E4C59" stroke-width="1.2"/>
+<text x="548" y="523" font-size="13" fill="#5B6773" font-weight="400" text-anchor="start" >Đầu vào, đầu ra</text>
+</svg>
