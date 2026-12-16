@@ -1,0 +1,22 @@
+{
+  "name": "Ký túc xá Đồi Mây",
+  "today": "2026-12-16",
+  "policy": {
+    "room_withdraw_days": 14,
+    "room_withdraw_percent": 70,
+    "service_cancel_days": 7,
+    "service_cancel_percent": 50,
+    "goods_return_days": 7,
+    "goods_defect_days": 30,
+    "refund_processing_business_days": "5-7",
+    "gate_open": "5:30",
+    "gate_close": "23:00",
+    "visitor_hours": "8:00-21:00",
+    "quiet_hours": "22:30-5:30",
+    "payment_methods": [
+      "chuyển khoản",
+      "tiền mặt tại văn phòng"
+    ],
+    "office_hours": "7:30-17:00, thứ Hai đến thứ Bảy"
+  }
+}

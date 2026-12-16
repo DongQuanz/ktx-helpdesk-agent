@@ -1,0 +1,12 @@
+[
+  {"sku": "PHONG-4", "name": "Phòng 4 người máy lạnh", "kind": "room", "fee_vnd": 4800000, "available": {"Nam": 3, "Nữ": 0}},
+  {"sku": "PHONG-6", "name": "Phòng 6 người", "kind": "room", "fee_vnd": 3000000, "available": {"Nam": 12, "Nữ": 5}},
+  {"sku": "PHONG-8", "name": "Phòng 8 người", "kind": "room", "fee_vnd": 2000000, "available": {"Nam": 0, "Nữ": 9}},
+  {"sku": "XE-MAY", "name": "Vé gửi xe máy theo kỳ", "kind": "service", "fee_vnd": 500000, "available": {"Khu A": 20, "Khu B": 0}},
+  {"sku": "XE-DAP", "name": "Vé gửi xe đạp theo kỳ", "kind": "service", "fee_vnd": 150000, "available": {"Khu A": 35, "Khu B": 18}},
+  {"sku": "TU-DO", "name": "Tủ đồ cá nhân theo kỳ", "kind": "service", "fee_vnd": 200000, "available": {"Khu A": 4, "Khu B": 7}},
+  {"sku": "GIAT-SAY", "name": "Gói giặt sấy theo kỳ", "kind": "service", "fee_vnd": 600000, "available": {"Khu A": 40, "Khu B": 25}},
+  {"sku": "AO-KHOAC", "name": "Áo khoác ký túc xá", "kind": "goods", "fee_vnd": 250000, "available": {"S": 5, "M": 0, "L": 6, "XL": 2}},
+  {"sku": "CHAN-GA", "name": "Bộ chăn ga gối", "kind": "goods", "fee_vnd": 350000, "available": {"Xám": 10, "Xanh": 0}},
+  {"sku": "THE-TU", "name": "Thẻ từ ra vào làm lại", "kind": "issued", "fee_vnd": 50000, "available": {"Khu A": 100, "Khu B": 100}}
+]
