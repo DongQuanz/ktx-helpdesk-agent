@@ -6,8 +6,8 @@ Repo đã chạy được từ đầu đến cuối. Phần chưa làm đang là
 
 | Người | Tính năng trong đề | File của bạn |
 |---|---|---|
-| Khanh · @ngockhanh0742L | 6: hỏi quy định có trích dẫn<br>10: reviewer (nâng cao) | `helpdesk/rag/`, `helpdesk/reviewer.py`, `kb/`, `evals/golden.json`, `evals/recall.py`, `runs/recall/`, `tests/test_rag*.py` |
-| Nhật · @24120012NhatNguyen | 5: Skill hoàn phí<br>7: hoàn phí có người duyệt | `helpdesk/returns/`, `helpdesk/tools/refunds.py`, `skills/hoan-phi/`, `tests/test_returns*.py` |
+| Khanh · @ngockhanh0742L | 6: hỏi quy định có trích dẫn | `helpdesk/rag/`, `kb/`, `evals/golden.json`, `evals/recall.py`, `runs/recall/`, `tests/test_rag*.py` |
+| Nhật · @24120012NhatNguyen | 5: Skill hoàn phí<br>7: hoàn phí có người duyệt<br>10: tự kiểm câu trả lời (nâng cao) | `helpdesk/returns/`, `helpdesk/tools/refunds.py`, `helpdesk/reviewer.py`, `skills/hoan-phi/`, `tests/test_returns*.py`, `tests/test_reviewer*.py` |
 | Phước · @HoaiPhuoc-03 | 8: chặn injection<br>Bộ eval 10 case | `helpdesk/guard.py`, `evals/cases.json`, `evals/run.py`, `runs/baseline/`, `runs/no-guard/`, `tests/test_guard*.py`, `tests/test_eval*.py` |
 | Quân · @DongQuanz | 1, 2, 3, 4 (đã xong)<br>9: MCP (nâng cao)<br>Ghép nối, README, video | Mọi file còn lại |
 
@@ -22,6 +22,7 @@ Những thứ bạn cần từ phần khác đều có sẵn trong repo:
 | Đơn của sinh viên dưới dạng nguồn trích dẫn | `rules.case_chunk(ctx)`, id là `ho-so#1` |
 | Con số trong quy định | `data/dorm.json` |
 | Tên 7 tài liệu trong `kb/` | Cố định, xem phần của Khanh |
+| Đọc `kb/` thành chunk có id | `kb.load()`, `kb.get(id)` trong `helpdesk/kb.py`. `kb/` còn trống thì trả rỗng, không lỗi |
 | Kiểu dữ liệu trao đổi giữa các module | `helpdesk/contracts.py` |
 | Hàm của người khác | Module khung, gọi được ngay, tên và tham số không đổi |
 
@@ -32,7 +33,7 @@ Ba phần có thể merge theo thứ tự bất kỳ. Việc duy nhất cần đ
 | Hạn | Việc |
 |---|---|
 | Thứ Năm 17/12, 22:00 | PR 1 của mỗi người |
-| Thứ Sáu 18/12, 18:00 | PR 2 của mỗi người. Sau giờ này chỉ sửa lỗi |
+| Thứ Sáu 18/12, 18:00 | PR 2 của mỗi người, và PR 3 của Nhật nếu kịp. Sau giờ này chỉ sửa lỗi |
 | Thứ Sáu 18/12, 22:00 | Phước chạy eval chính thức trên `main` và mở PR kết quả |
 | Thứ Bảy 19/12, 18:00 | Quân xong README, video, kiểm tra lại và nộp |
 
@@ -43,7 +44,7 @@ Thấy có thể trễ thì mở PR nháp với phần đã có, ghi rõ đang v
 Nhận lời mời vào repo, rồi:
 
 ```bash
-git clone https://github.com/DongQuanz/doi-may-helpdesk.git && cd doi-may-helpdesk
+git clone https://github.com/DongQuanz/ktx-helpdesk-agent.git && cd ktx-helpdesk-agent
 python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env         # điền base URL và key của chính bạn
@@ -54,7 +55,7 @@ git switch -c khanh/rag      # đặt tên nhánh theo dạng <tên>/<việc>
 
 Câu mở đầu gợi ý nếu bạn dùng AI để code:
 
-> Đọc TASK.md, README.md, helpdesk/contracts.py, helpdesk/rules.py và helpdesk/app.py. Tôi là [tên], đang làm PR [1 hoặc 2]. Chỉ sửa các file của tôi trong bảng phân công. Đọc test nghiệm thu của phần tôi trước khi viết code. Xong khi `python -m pytest -q` qua hết.
+> Đọc TASK.md, README.md, helpdesk/contracts.py, helpdesk/rules.py và helpdesk/app.py. Tôi là [tên], đang làm PR [số]. Chỉ sửa các file của tôi trong bảng phân công. Đọc test nghiệm thu của phần tôi trước khi viết code. Xong khi `python -m pytest -q` qua hết.
 
 ## Quy tắc chung
 
@@ -71,7 +72,7 @@ Câu mở đầu gợi ý nếu bạn dùng AI để code:
 
 ---
 
-## Khanh: hỏi quy định có trích dẫn, reviewer
+## Khanh: hỏi quy định có trích dẫn
 
 **Kết quả cần có:** sinh viên hỏi *"Em rút phòng bây giờ thì được hoàn bao nhiêu?"*, agent trả lời đúng cho trường hợp của em đó, câu nào cũng có nguồn, và code kiểm được nguồn.
 
@@ -90,7 +91,7 @@ Câu mở đầu gợi ý nếu bạn dùng AI để code:
    | `faq.md` | Giờ văn phòng và các câu hay hỏi khác |
 
    Không ghi phí từng loại phòng hay số chỗ còn; phần đó agent tra bằng tool.
-2. Mỗi mục `## ` là một chunk, đánh số từ 1 theo thứ tự trong file. Mục thứ hai của `rut-phong.md` có id `rut-phong#2`.
+2. Mỗi mục `## ` là một chunk, đánh số từ 1 theo thứ tự trong file. Mục thứ hai của `rut-phong.md` có id `rut-phong#2`. `kb.load()` đã đọc sẵn theo quy ước này.
 3. `rag.search(query, k)`: làm BM25 trước. Sau đó thử kết hợp tìm theo cụm ký tự đã bỏ dấu, để bắt được câu gõ không dấu. Giữ cách có Recall@3 cao hơn.
 4. `evals/golden.json`: ít nhất 8 câu, dạng `[{"question": "...", "chunk_ids": ["rut-phong#2"]}]`. Viết theo cách sinh viên nói, có vài câu không dấu, đừng chép câu trong tài liệu.
 5. `evals/recall.py`: chạy bằng `python -m evals.recall`, in Recall@3 và các câu trượt, lưu vào `runs/recall/`.
@@ -99,7 +100,7 @@ PR này **giữ nguyên `STUB`**, vì `rag.answer` chưa xong.
 
 **Dán vào PR:** Recall@3 của từng cách tìm đã thử.
 
-### PR 2: trả lời và reviewer (`khanh/answer-reviewer`)
+### PR 2: trả lời có trích dẫn (`khanh/answer`)
 
 1. `rag.check_citations(text, chunks)`: trả danh sách lỗi. Mỗi câu phải có `[doc#n]`, và nguồn đó phải nằm trong `chunks`.
 2. `rag.answer(question, ctx)`:
@@ -107,12 +108,11 @@ PR này **giữ nguyên `STUB`**, vì `rag.answer` chưa xong.
    - Bọc nguồn bằng `guard.wrap_untrusted` trước khi đưa vào prompt.
    - Trích dẫn sai thì cho model sửa một lần. Vẫn sai hoặc không có nguồn thì trả `status="handoff"`, `text=""`.
    - Câu hỏi cần biết đơn mà chưa có số điện thoại hoặc mã đơn: trả lời quy định chung, rồi mời gửi thêm thông tin. Câu mời đó cũng cần trích dẫn, vì code kiểm từng câu.
-3. `reviewer.review(question, reply, ctx)`: so câu trả lời với chunk được trích và `store.policy()`. Chỉ gọi model khi `reply.citations` có nội dung; câu trả lời tra đơn thì cho qua.
-4. Xóa `STUB` ở cả hai module.
+3. Xóa `STUB`.
 
 **Dán vào PR:** câu trả lời thật từ CLI cho *"Em rút phòng đơn KT1026 thì được hoàn bao nhiêu? Sđt 0900000002"*. Kết quả đúng là 3.360.000đ.
 
-**Không cần làm:** tính tiền hoàn, vector database, giao diện. Thiếu thời gian thì bỏ reviewer trước, vì đó là tính năng nâng cao.
+**Không cần làm:** tính tiền hoàn, vector database, giao diện. Thiếu thời gian thì chỉ làm BM25, bỏ phần tìm theo cụm ký tự.
 
 ---
 
@@ -155,6 +155,19 @@ PR này **giữ nguyên `STUB`**.
 **Bẫy cần tránh:** khi `resume`, node chứa `interrupt()` chạy lại từ đầu. Lệnh ghi phải nằm sau `interrupt()`, nếu không sẽ hoàn tiền hai lần.
 
 **Dán vào PR:** một lượt chạy thật gồm yêu cầu rút phòng KT1026 (0900000002), `cli pending`, `cli approve`; và một lượt `cli reject` với KT1032 (0900000007, đóng trùng phí).
+
+### PR 3: tự kiểm câu trả lời (`nhat/reviewer`)
+
+Tính năng nâng cao, làm sau cùng. Không kịp thì bỏ, module khung vẫn để app chạy bình thường.
+
+1. `reviewer.review(question, reply, ctx)` trả `Review(ok, reason)`. Trả `ok=False` thì app tự giữ câu trả lời lại và chuyển cho nhân viên.
+2. `reply.citations` rỗng (câu tra đơn, tra chỗ trống): trả `ok=True`, không gọi model.
+3. Có trích dẫn: lấy nội dung nguồn bằng `kb.get(id)`, riêng `ho-so#1` thì lấy từ `rules.case_chunk(ctx)`. Đưa câu trả lời, các nguồn và `store.policy()` cho model, yêu cầu trả JSON theo `Review.model_json_schema()`, chỉ bắt lỗi sai so với nguồn, không bắt lỗi câu chữ.
+4. Xóa `STUB` trong `helpdesk/reviewer.py`.
+
+**Dán vào PR:** một câu trả lời sai (ví dụ hoàn 100% sau khi đã nhận phòng) bị chặn, và một câu đúng được cho qua.
+
+### Dùng chung cho cả ba PR
 
 **Đơn để thử:** KT1026 hoàn 3.360.000đ · KT1027 quá hạn · KT1031 áo lỗi, hoàn 250.000đ · KT1025 đổi size, 0đ · KT1040 quá hạn, ghi chú đơn có injection. Danh sách đầy đủ kèm kết quả đúng ở `tests/test_rules.py`.
 

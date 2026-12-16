@@ -22,7 +22,7 @@ flowchart TD
     P --> I[[interrupt: chờ nhân viên duyệt]]
     I -->|Duyệt| W[Ghi hoàn phí]
     I -->|Từ chối| N[Không ghi]
-    L --> V{Reviewer}
+    L --> V{Tự kiểm câu trả lời}
     K --> V
     V -->|Đạt| S[Gửi sinh viên]
     V -->|Không đạt| H[Tạo ticket, chuyển nhân viên]

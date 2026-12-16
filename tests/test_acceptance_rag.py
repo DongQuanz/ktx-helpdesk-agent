@@ -1,14 +1,13 @@
-"""Nghiệm thu phần RAG và reviewer. Tự bật khi xóa STUB trong helpdesk/rag và helpdesk/reviewer.py."""
+"""Nghiệm thu phần RAG. Tự bật khi xóa STUB trong helpdesk/rag/__init__.py."""
 import json
 
 import pytest
 
-from helpdesk import rag, reviewer, rules, store
-from helpdesk.contracts import Chunk, Reply
+from helpdesk import rag, rules, store
+from helpdesk.contracts import Chunk
 from tests.fakes import ScriptedLLM, say
 
 rag_ready = pytest.mark.skipif(getattr(rag, "STUB", False), reason="rag chưa xong")
-reviewer_ready = pytest.mark.skipif(getattr(reviewer, "STUB", False), reason="reviewer chưa xong")
 DOCS = {"rut-phong", "dich-vu-theo-ky", "do-dung", "thanh-toan", "noi-quy", "dang-ky-phong", "faq"}
 CHUNKS = [Chunk(id="rut-phong#1", title="Trước ngày nhận phòng", text="Rút trước ngày nhận phòng được hoàn 100%."),
           Chunk(id="rut-phong#2", title="Sau khi nhận phòng", text="Rút trong 14 ngày đầu được hoàn 70%.")]
@@ -62,10 +61,3 @@ def test_other_peoples_case_is_never_shown_to_the_model(make_ctx):
     ctx.order_id = "KT1026"
     rag.answer("Đơn KT1026 rút bây giờ được hoàn bao nhiêu?", ctx)
     assert "3.360.000đ" not in str(llm.requests)
-
-
-@reviewer_ready
-def test_reviewer_blocks_a_wrong_policy_answer(make_ctx):
-    ctx = make_ctx(ScriptedLLM(say(json.dumps({"ok": False, "reason": "Sai tỷ lệ hoàn"}, ensure_ascii=False))))
-    wrong = Reply(text="Rút phòng lúc nào cũng được hoàn 100% [rut-phong#2].", status="done", citations=["rut-phong#2"])
-    assert not reviewer.review("Rút phòng được hoàn bao nhiêu?", wrong, ctx).ok
