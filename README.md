@@ -25,7 +25,7 @@ Dự án mô phỏng văn phòng hỗ trợ của Đồi Mây, một ký túc x�
 | Hoàn phí có người duyệt | `returns/`, `tools/refunds.py` | Đang phát triển |
 | Chặn prompt injection | `guard.py` | Đang phát triển |
 | Kiểm tra câu trả lời trước khi gửi | `reviewer.py` | Đang phát triển |
-| Cung cấp tool qua MCP | Chưa có | Đang phát triển |
+| Gọi tool qua MCP | `mcp_server.py`, `mcp_client.py` | Hoàn thành |
 
 ## Bắt đầu nhanh
 
@@ -47,6 +47,7 @@ cp .env.example .env
 | `LLM_BASE_URL` | Có | Địa chỉ API |
 | `FITAI_API_KEY` | Có | API key |
 | `LLM_MODEL` | Không | Tên model, mặc định là `Qwen-27B` |
+| `HELPDESK_MCP` | Không | Đặt `0` để gọi tool trực tiếp, không qua MCP Server |
 
 Khởi động agent:
 
@@ -123,7 +124,19 @@ Thẻ từ đã cấp chỉ được hoàn khi bị lỗi. Quy tắc được c�
 
 Mức 0 và 1 chỉ đọc dữ liệu, mức 2 ghi và có thể hoàn tác, mức 3 ghi và không thể hoàn tác. Tool mức 3 không được cung cấp cho model; `dorm_create_refund` đang được phát triển.
 
-Mỗi lời gọi tool được ghi vào `var/audit.jsonl` gồm tham số, kết quả, thời gian và người duyệt. Số điện thoại và API key được che trước khi ghi.
+### MCP Server
+
+Agent gọi ba tool đầu tiên qua một MCP Server chạy ở tiến trình riêng, giao tiếp bằng stdio. Server tự khởi động khi cần và tự tắt sau 30 giây không dùng. Ứng dụng gửi kèm số điện thoại đã xác nhận, nên trường này không xuất hiện trong schema mà model nhìn thấy. Server không nhận API key và không cung cấp tool hoàn phí.
+
+Các MCP client khác có thể kết nối bằng lệnh sau, chạy từ thư mục gốc của repo:
+
+```bash
+python -m helpdesk.mcp_server
+```
+
+### Nhật ký
+
+Mỗi lời gọi tool được ghi vào `var/audit.jsonl` gồm tham số, kết quả, thời gian, người duyệt và đường gọi (`mcp` hoặc `direct`). MCP Server ghi thêm nhật ký riêng vào `var/mcp-server.jsonl`. Số điện thoại và API key được che trước khi ghi.
 
 ## Đánh giá
 

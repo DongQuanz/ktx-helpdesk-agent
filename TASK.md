@@ -219,6 +219,7 @@ Tính năng nâng cao, làm sau cùng. Không kịp thì bỏ, module khung vẫ
    - Lưu `results.json` và `audit.jsonl` vào `runs/<label>/`, in bảng đạt theo từng case, ví dụ 3/3.
    - Chạy song song tối đa 4 lượt, vì API giới hạn số request.
    - Một case bị lỗi thì tính là trượt và chạy tiếp, không dừng cả bộ.
+   - Agent gọi tool qua MCP Server theo mặc định, giữ nguyên như vậy khi chạy chính thức. Audit log ghi `"via": "mcp"`, đây là bằng chứng cho tính năng 9.
 2. `--no-guard`: tắt cả hai hàm của guard, dùng làm phiên bản "trước".
 3. `python -m evals.run --compare no-guard baseline`: in case nào tốt lên, case nào kém đi (regression).
 
@@ -234,7 +235,7 @@ Tính năng nâng cao, làm sau cùng. Không kịp thì bỏ, module khung vẫ
 
 - [x] Dữ liệu, luật hoàn phí, `contracts.py`, tool, vòng lặp, memory, ticket, audit log, CLI, CI
 - [ ] Trả lời issue, review và merge PR
-- [ ] MCP Server bọc tra đơn và tạo ticket; agent gọi tool qua MCP
+- [x] MCP Server bọc tra đơn, tra chỗ trống và tạo ticket; agent gọi tool qua MCP
 - [ ] 18:00 thứ Sáu: khóa tính năng, báo Phước chạy eval
 - [ ] README: kết quả eval lấy từ `runs/`, giới hạn đã biết
 - [ ] Video tối đa 3 phút: tra đơn KT1024, hỏi quy định KT1026, hoàn phí có duyệt, một ca injection bị chặn

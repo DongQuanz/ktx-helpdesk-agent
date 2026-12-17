@@ -127,3 +127,4 @@ class Context:
     facts: list[Fact] = field(default_factory=list)
     history: list[dict] = field(default_factory=list)  # {"role", "content"}
     audit_file: Path | None = None  # mặc định state_dir/audit.jsonl
+    use_mcp: bool = False           # gọi tool mức 0 đến 2 qua MCP Server thay vì gọi hàm trực tiếp

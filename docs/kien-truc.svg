@@ -38,7 +38,7 @@
 <text x="320.0" y="134.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >loop.py</text>
 <rect x="422" y="92" width="152" height="54" rx="4" fill="#F3F4F6" stroke="#8A95A1" stroke-width="1.2"/>
 <text x="498.0" y="116.0" font-size="14" fill="#1F2933" font-weight="700" text-anchor="middle" >Kiểm quyền, chạy</text>
-<text x="498.0" y="134.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >tools/</text>
+<text x="498.0" y="134.0" font-size="12" fill="#5B6773" font-weight="400" text-anchor="middle" >qua MCP Server</text>
 <path d="M397 119.0H421" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)" marker-start="url(#s)"/>
 <path d="M574 119.0H615" fill="none" stroke="#52606D" stroke-width="1.3" marker-end="url(#e)"/>
 <rect x="244" y="188" width="152" height="54" rx="4" fill="#F3F4F6" stroke="#8A95A1" stroke-width="1.2"/>
