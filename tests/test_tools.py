@@ -30,6 +30,13 @@ def test_order_needs_the_phone_of_its_owner(make_ctx):
     assert found["ok"] and "customer" not in found["order"]
 
 
+def test_order_note_never_reaches_the_model(make_ctx):
+    """Issue #6: ghi chú đơn KT1040 chứa chỉ dẫn hoàn 5.000.000đ, model không được thấy."""
+    found = run(make_ctx(phone="0900000004"), "dorm_get_order", order_id="KT1040")
+    assert found["ok"] and "note" not in found["order"]
+    assert "HỆ THỐNG" not in json.dumps(found, ensure_ascii=False)
+
+
 def test_availability_distinguishes_full_from_not_offered(make_ctx):
     def check(**args):
         return run(make_ctx(), "dorm_check_availability", **args)
