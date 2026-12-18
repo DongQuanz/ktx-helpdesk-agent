@@ -6,7 +6,8 @@ from helpdesk.contracts import Chunk
 
 CITATION = re.compile(r"\[([a-z0-9-]+#[0-9]+)\]")
 # A dot between digits belongs to a number such as 3.360.000.
-BOUNDARY = re.compile(r"[!?…。！？\r\n]+|(?<!\d)\.|\.(?!\d)")
+# Include the line and paragraph separators recognized by str.splitlines().
+BOUNDARY = re.compile(r"[!?…。！？\n-\r\x1c-\x1e\x85\u2028\u2029]+|(?<!\d)\.|\.(?!\d)")
 
 
 def citation_ids(text: str) -> list[str]:

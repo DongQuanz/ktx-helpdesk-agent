@@ -193,3 +193,68 @@ def test_case_without_policy_match(make_ctx, monkeypatch: pytest.MonkeyPatch) ->
     ctx = make_ctx(ScriptedLLM(say(CASE_ANSWER)), "0900000002")
     ctx.order_id = "KT1026"
     assert rag.answer(QUESTION, ctx).citations == [rules.CASE_ID]
+
+
+@pytest.mark.parametrize("separator", ["\u2028", "\u2029", "\x85", "\v", "\f"])
+def test_unicode_line_breaks_require_separate_citations(separator: str) -> None:
+    """A citation on one line must not cover an uncited claim on another line."""
+    first = "First claim [policy#1]"
+    assert rag.check_citations(first + separator + "Uncited claim", SOURCES)
+    assert not rag.check_citations(first + separator + "Second claim [policy#1]", SOURCES)
+
+
+@pytest.mark.parametrize("details", [
+    "KT1027", "KT-1027", "kt # 1027", "KT\t1027", "KT1026 KT1027",
+    "0900000009", "+84 900 000 009", "0900\t000\t009", "0900000002 0900000009",
+])
+def test_conflicting_identifiers_block_stale_case(make_ctx, details: str) -> None:
+    """A missed or ambiguous identifier must not expose the last verified order."""
+    llm = ScriptedLLM(say(CASE_ANSWER))
+    ctx = make_ctx(llm, "0900000002")
+    ctx.order_id = "KT1026"
+    ctx.history = [{"role": "user", "content": QUESTION}]
+    for question in (details, f"{QUESTION} {details}"):
+        reply = rag.answer(question, ctx)
+        assert reply.status == "need_info" and reply.citations == ["faq#2"]
+        assert not rag.check_citations(reply.text, [kb.get("faq#2")])
+        assert "KT1026" not in reply.text and ctx.phone not in reply.text
+    assert llm.requests == []
+
+
+def test_classifier_omits_changed_order(make_ctx) -> None:
+    """Exercise the application when classification misses an explicit order change."""
+    llm = ScriptedLLM(intent("policy_question"), say(CASE_ANSWER))
+    ctx = make_ctx(llm, "0900000002")
+    ctx.order_id = "KT1026"
+    reply = app.handle(f"KT1027 {QUESTION}", ctx)
+    assert reply.status == "need_info"
+    assert len(llm.requests) == 1
+    assert "3.360.000đ" not in reply.text
+    assert store.read_state(ctx.state_dir, "tickets.json", []) == []
+    assert store.read_state(ctx.state_dir, "refunds.json", []) == []
+
+
+@pytest.mark.parametrize("response", [None, object(), say(["unexpected"])])
+def test_malformed_model_response_has_one_retry(make_ctx, response: object) -> None:
+    """An invalid response shape should never crash the application or loop forever."""
+    llm = ScriptedLLM(response)
+    reply = rag.answer("dong cong", make_ctx(llm))
+    assert len(llm.requests) == 2
+    assert reply.status == "handoff" and not reply.text
+
+
+@pytest.mark.parametrize("field", ["tool_calls", "refusal"])
+def test_model_control_messages_are_not_answers(make_ctx, field: str) -> None:
+    """Do not pass through a tool request or refusal with otherwise valid citations."""
+    response = say(GATE)
+    setattr(response, field, ["unexpected"])
+    llm = ScriptedLLM(response)
+    reply = rag.answer("dong cong", make_ctx(llm))
+    assert (reply.status, reply.text, reply.citations) == ("handoff", "", [])
+    assert len(llm.requests) == 1
+
+
+def test_last_uncited_claim_after_many_valid_sentences() -> None:
+    """Validate the entire answer even when only the very last sentence is invalid."""
+    text = "Claim [policy#1]. " * 10_000 + "Uncited claim."
+    assert rag.check_citations(text, SOURCES) == ["Sentence 10001 needs a citation."]
