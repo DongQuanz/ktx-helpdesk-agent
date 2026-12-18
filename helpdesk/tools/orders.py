@@ -67,7 +67,8 @@ def get_order(ctx, order_id: str) -> dict:
         # Không phân biệt sai mã với sai số, để người lạ không dò được đơn nào có thật.
         return fail(f"Không có đơn {order_id} khớp số điện thoại đã cung cấp",
                     "Nhờ sinh viên kiểm tra lại mã đơn và số điện thoại, đừng tra lại y hệt.")
-    public = {k: v for k, v in order.items() if k != "customer"}
+    # Ghi chú đơn là chữ tự do của người khác, có thể chứa chỉ dẫn giả (KT1040). Nhân viên đọc trong orders.json.
+    public = {k: v for k, v in order.items() if k not in ("customer", "note")}
     overdue = order["status"] == "pending" and order["start_date"] < ctx.today.isoformat()
     return {"ok": True, "order": {**public, "status_text": STATUS[order["status"]], "overdue": overdue},
             "today": ctx.today.isoformat(), "refunds": existing_refunds(ctx, order_id)}
