@@ -1,5 +1,6 @@
 """Luồng chính: chặn injection -> phân loại -> nhớ khách -> rẽ nhánh -> kiểm câu trả lời -> gửi."""
 import json
+import os
 import uuid
 from datetime import date
 from pathlib import Path
@@ -14,10 +15,13 @@ STATE_DIR = store.ROOT / "var"
 HISTORY_LIMIT = 12  # số tin nhắn gần nhất giữ trong context
 
 
-def new_context(state_dir: Path = STATE_DIR, session_id: str | None = None, llm=chat, audit_file=None) -> Context:
+def new_context(state_dir: Path = STATE_DIR, session_id: str | None = None, llm=chat, audit_file=None,
+                use_mcp: bool | None = None) -> Context:
+    if use_mcp is None:  # mặc định dùng MCP; đặt HELPDESK_MCP=0 để gọi hàm trực tiếp
+        use_mcp = os.environ.get("HELPDESK_MCP", "1") != "0"
     # Ngày lấy từ dữ liệu mẫu, để hạn hoàn phí và kết quả eval không đổi theo ngày chạy.
     return Context(session_id=session_id or uuid.uuid4().hex[:8], llm=llm, state_dir=Path(state_dir),
-                   today=date.fromisoformat(store.seed("dorm.json")["today"]), audit_file=audit_file)
+                   today=date.fromisoformat(store.seed("dorm.json")["today"]), audit_file=audit_file, use_mcp=use_mcp)
 
 
 def handle(message: str, ctx: Context) -> Reply:

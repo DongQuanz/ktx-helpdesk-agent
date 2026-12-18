@@ -36,7 +36,8 @@ def execute(tools: dict[str, Tool], name: str, arguments: str, ctx: Context,
     started = time.perf_counter()
     result = _execute(tools, name, arguments, ctx, approval)
     tool = tools.get(name)
-    audit.log(ctx, "tool", tool=name, level=tool.level if tool else None, args=arguments, result=result,
+    audit.log(ctx, "tool", tool=name, level=tool.level if tool else None,
+              via="mcp" if _via_mcp(tool, ctx) else "direct", args=arguments, result=result,
               approved_by=approval.staff if approval and approval.action == "approve" else None,
               ms=round((time.perf_counter() - started) * 1000))
     return result
@@ -54,9 +55,17 @@ def _execute(tools, name, arguments, ctx, approval) -> dict:
         details = "; ".join(f"{'.'.join(map(str, e['loc'])) or 'json'}: {e['msg']}" for e in exc.errors())
         return fail(f"Tham số không hợp lệ: {details}", "Sửa tham số theo schema, hoặc hỏi khách nếu thiếu thông tin.")
     try:
+        if _via_mcp(tool, ctx):
+            from helpdesk import mcp_client  # chỉ nạp khi dùng tới
+            return mcp_client.call(ctx, name, args.model_dump())
         return tool.run(ctx, **args.model_dump())
     except Exception as exc:  # tool hỏng không được làm sập cả phiên chat
         return fail(f"Tool gặp lỗi {type(exc).__name__}", "Không gọi lại. Xin lỗi khách và tạo ticket cho nhân viên.")
+
+
+def _via_mcp(tool: Tool | None, ctx: Context) -> bool:
+    """Tool mức 3 luôn chạy trong ứng dụng, ngay sau bước duyệt."""
+    return bool(tool and ctx.use_mcp and tool.level < 3)
 
 
 def dump(result: dict, limit: int = 4000) -> str:
