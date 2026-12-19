@@ -1,5 +1,6 @@
 # KTX Helpdesk Agent
 
+[![Tests](https://github.com/DongQuanz/ktx-helpdesk-agent/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/DongQuanz/ktx-helpdesk-agent/actions/workflows/tests.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![LangGraph 1.x](https://img.shields.io/badge/LangGraph-1.x-1C3C3C?logo=langgraph&logoColor=white)](https://github.com/langchain-ai/langgraph)
 [![MCP](https://img.shields.io/badge/Tool-MCP%20Server-5A4FCF)](#mcp-server)
@@ -10,7 +11,7 @@ Agent hỗ trợ sinh viên nội trú tra cứu đơn đăng ký, hỏi quy đ�
 |:---:|:---:|:---:|:---:|
 | case đạt cả 3 lượt chạy | case prompt injection bị chặn | Recall@3 trên golden set 24 câu | test tự động, không cần API key |
 
-**Video demo (3 phút):** sẽ cập nhật trước hạn nộp.
+**Video demo:** [xem trên YouTube](https://youtu.be/cJbrlMrCJ8s) (1 phút 54 giây: tra đơn, hỏi quy định có trích dẫn, hoàn phí có duyệt, chặn prompt injection).
 
 ![Kiến trúc hệ thống](docs/kien-truc.svg)
 
